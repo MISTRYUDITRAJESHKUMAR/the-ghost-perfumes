@@ -133,29 +133,29 @@
       </div>
 
       <div class="categories-grid">
-        <a href="shop.html?category=men" class="category-card tilt-card">
-          <div class="category-card__bg" style="background-image: url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80');"></div>
+        <a href="shop.html?category=men" class="category-card tilt-card" id="cat-card-men">
+          <div class="category-card__bg" id="cat-bg-men" style="background-image: url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80');"></div>
           <div class="category-card__overlay">
-            <span class="category-card__count">Dark Wood & Smoke</span>
-            <h3 class="category-card__title">For Men</h3>
+            <span class="category-card__count" id="cat-subtitle-men">Dark Wood & Smoke</span>
+            <h3 class="category-card__title" id="cat-title-men">For Men</h3>
             <span class="btn btn--ghost btn--sm">Enter Realm &rarr;</span>
           </div>
         </a>
 
-        <a href="shop.html?category=women" class="category-card tilt-card">
-          <div class="category-card__bg" style="background-image: url('https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80');"></div>
+        <a href="shop.html?category=women" class="category-card tilt-card" id="cat-card-women">
+          <div class="category-card__bg" id="cat-bg-women" style="background-image: url('https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80');"></div>
           <div class="category-card__overlay">
-            <span class="category-card__count">Spectral Florals & Amber</span>
-            <h3 class="category-card__title">For Women</h3>
+            <span class="category-card__count" id="cat-subtitle-women">Spectral Florals & Amber</span>
+            <h3 class="category-card__title" id="cat-title-women">For Women</h3>
             <span class="btn btn--ghost btn--sm">Enter Realm &rarr;</span>
           </div>
         </a>
 
-        <a href="shop.html?category=unisex" class="category-card tilt-card">
-          <div class="category-card__bg" style="background-image: url('https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80');"></div>
+        <a href="shop.html?category=unisex" class="category-card tilt-card" id="cat-card-unisex">
+          <div class="category-card__bg" id="cat-bg-unisex" style="background-image: url('https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80');"></div>
           <div class="category-card__overlay">
-            <span class="category-card__count">Rare Pure Alchemy</span>
-            <h3 class="category-card__title">Unisex Haute</h3>
+            <span class="category-card__count" id="cat-subtitle-unisex">Rare Pure Alchemy</span>
+            <h3 class="category-card__title" id="cat-title-unisex">Unisex Haute</h3>
             <span class="btn btn--ghost btn--sm">Enter Realm &rarr;</span>
           </div>
         </a>
@@ -169,36 +169,32 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
         <div class="tilt-card" style="position:relative;">
           <div style="border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-glow);box-shadow:var(--shadow-glow);">
-            <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=900&q=80" alt="Ghost Perfume Flacon in Mist" style="width:100%;height:520px;object-fit:cover;">
+            <img id="craft-main-image" src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=900&q=80" alt="Ghost Perfume Flacon in Mist" style="width:100%;height:520px;object-fit:cover;">
           </div>
           <div style="position:absolute;bottom:-20px;right:-20px;background:var(--bg-glass-strong);border:1px solid var(--border-gold);border-radius:var(--radius-md);padding:1.5rem;backdrop-filter:blur(15px);max-width:240px;">
             <i class="fas fa-gem" style="color:var(--accent-gold);font-size:1.5rem;margin-bottom:0.5rem;"></i>
-            <h4 style="font-size:0.95rem;margin-bottom:0.25rem;">Hand-Poured</h4>
-            <p style="font-size:0.8rem;color:var(--text-secondary);margin:0;">Numbered editions aged under starlight.</p>
+            <h4 id="craft-badge-title" style="font-size:0.95rem;margin-bottom:0.25rem;">Hand-Poured</h4>
+            <p id="craft-badge-subtitle" style="font-size:0.8rem;color:var(--text-secondary);margin:0;">Numbered editions aged under starlight.</p>
           </div>
         </div>
 
         <div>
-          <span class="section-subtitle">Our Supernatural Craft</span>
-          <h2 style="font-size:2.8rem;margin-bottom:1.5rem;">Born from Shadows, Wearable as Light</h2>
-          <p style="font-size:1.1rem;margin-bottom:1.25rem;line-height:1.7;">
-            THE GHOST PERFUMES exists at the intersection of haute perfumery and spectral illusion. We do not blend ordinary colognes — we distill memories, phantoms, and ethereal silences.
-          </p>
-          <p style="color:var(--text-secondary);margin-bottom:2rem;line-height:1.7;">
-            Our flacons are engineered with 3D sculpted geometry and capacitive crystal caps that preserve the volatility of rare Himalayan oud, night-blooming jasmine, and white obsidian resin.
-          </p>
+          <span class="section-subtitle" id="craft-subtitle">Our Supernatural Craft</span>
+          <h2 id="craft-heading" style="font-size:2.8rem;margin-bottom:1.5rem;">Born from Shadows, Wearable as Light</h2>
+          <p id="craft-text1" style="font-size:1.1rem;margin-bottom:1.25rem;line-height:1.7;">THE GHOST PERFUMES exists at the intersection of haute perfumery and spectral illusion. We do not blend ordinary colognes — we distill memories, phantoms, and ethereal silences.</p>
+          <p id="craft-text2" style="color:var(--text-secondary);margin-bottom:2rem;line-height:1.7;">Our flacons are engineered with 3D sculpted geometry and capacitive crystal caps that preserve the volatility of rare Himalayan oud, night-blooming jasmine, and white obsidian resin.</p>
           <div style="display:flex;gap:2rem;">
             <div>
-              <h3 style="color:var(--accent-gold);font-size:2rem;margin-bottom:0.25rem;">0%</h3>
-              <p style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;">Synthetic Fillers</p>
+              <h3 id="craft-stat1-val" style="color:var(--accent-gold);font-size:2rem;margin-bottom:0.25rem;">0%</h3>
+              <p id="craft-stat1-label" style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;">Synthetic Fillers</p>
             </div>
             <div>
-              <h3 style="color:var(--accent-purple);font-size:2rem;margin-bottom:0.25rem;">80+</h3>
-              <p style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;">Global Rare Botanicals</p>
+              <h3 id="craft-stat2-val" style="color:var(--accent-purple);font-size:2rem;margin-bottom:0.25rem;">80+</h3>
+              <p id="craft-stat2-label" style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;">Global Rare Botanicals</p>
             </div>
             <div>
-              <h3 style="color:var(--accent-cyan);font-size:2rem;margin-bottom:0.25rem;">7</h3>
-              <p style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;">Moon Ageing Cycles</p>
+              <h3 id="craft-stat3-val" style="color:var(--accent-cyan);font-size:2rem;margin-bottom:0.25rem;">7</h3>
+              <p id="craft-stat3-label" style="font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;">Moon Ageing Cycles</p>
             </div>
           </div>
         </div>

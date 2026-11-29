@@ -166,18 +166,19 @@ function deleteProduct(id) {
 // STORE SETTINGS (HERO TAGLINE, TITLE, ABOUT US STORY)
 // ─────────────────────────────────────────────────────────────
 async function getSettingsAsync() {
+  const defaults = getSettings();
   try {
     const res = await fetch(RTDB_URL + '/settings.json');
     if (res.ok) {
       const data = await res.json();
       if (data) {
-        _settingsCache = data;
+        _settingsCache = { ...defaults, ...data };
         return _settingsCache;
       }
     }
   } catch (_) {}
 
-  return getSettings();
+  return defaults;
 }
 
 function getSettings() {
@@ -186,11 +187,47 @@ function getSettings() {
       heroTagline: 'Ethereal Haute Parfumerie',
       heroTitle: 'Where Fragrance Meets the Ethereal',
       heroDescription: 'Rare phantom botanicals, midnight smoke, and obsidian flacons distilled in darkness. Step beyond the veil and wear the scent of eternity.',
+      categoryMenImage: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80',
+      categoryMenSubtitle: 'Dark Wood & Smoke',
+      categoryMenTitle: 'For Men',
+      categoryWomenImage: 'https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80',
+      categoryWomenSubtitle: 'Spectral Florals & Amber',
+      categoryWomenTitle: 'For Women',
+      categoryUnisexImage: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80',
+      categoryUnisexSubtitle: 'Rare Pure Alchemy',
+      categoryUnisexTitle: 'Unisex Haute',
+      craftImage: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=900&q=80',
+      craftBadgeTitle: 'Hand-Poured',
+      craftBadgeSubtitle: 'Numbered editions aged under starlight.',
+      craftSubtitle: 'Our Supernatural Craft',
+      craftHeading: 'Born from Shadows, Wearable as Light',
+      craftText1: 'THE GHOST PERFUMES exists at the intersection of haute perfumery and spectral illusion. We do not blend ordinary colognes — we distill memories, phantoms, and ethereal silences.',
+      craftText2: 'Our flacons are engineered with 3D sculpted geometry and capacitive crystal caps that preserve the volatility of rare Himalayan oud, night-blooming jasmine, and white obsidian resin.',
+      craftStat1Val: '0%',
+      craftStat1Label: 'Synthetic Fillers',
+      craftStat2Val: '80+',
+      craftStat2Label: 'Global Rare Botanicals',
+      craftStat3Val: '7',
+      craftStat3Label: 'Moon Ageing Cycles',
+      aboutQuote: '"We believe that true luxury does not shout — it lingers like a spectral presence in an empty room, impossible to forget."',
       aboutSubtitle: 'Distillation of the Unseen',
       aboutHeading: 'Crafted in Darkness, Revealed in Heat',
       aboutStory1: 'Founded by olfactory sculptors and 3D industrial architects, THE GHOST PERFUMES was forged from a singular obsession: to bottle the invisible vibrations of space.',
       aboutStory2: 'Every fragrance is aged in pitch-black volcanic chambers for seven moon cycles. The ingredients are never stripped of their raw celestial qualities; instead, they are amplified using bespoke cold-plasma extraction.',
-      aboutQuote: '"We believe that true luxury does not shout — it lingers like a spectral presence in an empty room, impossible to forget."'
+      aboutImage: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80',
+      pillar1Title: '3D Bottle Architecture',
+      pillar1Text: 'Sculpted from heavy obsidian glass with light-refracting bevels that simulate the presence of a ghost flacon.',
+      pillar2Title: 'Midnight Botanicals',
+      pillar2Text: 'Harvested exclusively between 1:00 AM and 4:00 AM when rare night flowers emit their most concentrated pheromone vectors.',
+      pillar3Title: 'Infinite Sillage',
+      pillar3Text: 'A molecular fixation matrix ensuring your aura persists for over 48 hours without overpowering intimacy.',
+      contactAddress: '239 Anandnagar, Sector-27, Gandhinagar, Gujarat, India',
+      contactPhone1: '+91 7874848643',
+      contactPhone2: '+91 7046626097',
+      contactEmail: 'theghostperfumes@gmail.com',
+      contactInstagram: '@theghostperfumes',
+      contactInstagramUrl: 'https://www.instagram.com/theghostperfumes?hvrq=MXRkNHNxMzUyNTI3cA==',
+      contactHours: '24/7 Ethereal Support'
     });
   }
   return _settingsCache;

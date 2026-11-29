@@ -548,10 +548,26 @@ const GhostApp = (function () {
   function _renderSettingsDOM(settings) {
     if (!settings) return;
 
-    // 1. Home page hero elements
-    const taglineEl = document.querySelector('.hero-tagline');
-    if (taglineEl && settings.heroTagline) taglineEl.textContent = settings.heroTagline;
+    const _setTxt = (sel, val) => {
+      if (!val) return;
+      const el = typeof sel === 'string' ? document.querySelector(sel) : sel;
+      if (el) el.textContent = val;
+    };
 
+    const _setSrc = (sel, val) => {
+      if (!val) return;
+      const el = typeof sel === 'string' ? document.querySelector(sel) : sel;
+      if (el) el.src = val;
+    };
+
+    const _setBg = (sel, val) => {
+      if (!val) return;
+      const el = typeof sel === 'string' ? document.querySelector(sel) : sel;
+      if (el) el.style.backgroundImage = `url("${val}")`;
+    };
+
+    // 1. Home Page — Hero Section
+    _setTxt('.hero-tagline', settings.heroTagline);
     const titleEl = document.querySelector('.hero-title');
     if (titleEl && settings.heroTitle && titleEl.textContent !== settings.heroTitle) {
       titleEl.textContent = settings.heroTitle;
@@ -560,25 +576,91 @@ const GhostApp = (function () {
         GhostAnimations.heroTextReveal('.hero-title');
       }
     }
+    _setTxt('.hero-description', settings.heroDescription);
 
-    const descEl = document.querySelector('.hero-description');
-    if (descEl && settings.heroDescription) descEl.textContent = settings.heroDescription;
+    // 2. Home Page — Categories (Explore by Essence) Section
+    _setBg('#cat-bg-men', settings.categoryMenImage);
+    _setTxt('#cat-subtitle-men', settings.categoryMenSubtitle);
+    _setTxt('#cat-title-men', settings.categoryMenTitle);
 
-    // 2. About page elements
-    const aboutSubEl = document.querySelector('.philosophy-grid .section-subtitle');
-    if (aboutSubEl && settings.aboutSubtitle) aboutSubEl.textContent = settings.aboutSubtitle;
+    _setBg('#cat-bg-women', settings.categoryWomenImage);
+    _setTxt('#cat-subtitle-women', settings.categoryWomenSubtitle);
+    _setTxt('#cat-title-women', settings.categoryWomenTitle);
 
-    const aboutHeadingEl = document.querySelector('.philosophy-grid h2');
-    if (aboutHeadingEl && settings.aboutHeading) aboutHeadingEl.textContent = settings.aboutHeading;
+    _setBg('#cat-bg-unisex', settings.categoryUnisexImage);
+    _setTxt('#cat-subtitle-unisex', settings.categoryUnisexSubtitle);
+    _setTxt('#cat-title-unisex', settings.categoryUnisexTitle);
 
+    // 3. Home Page — Supernatural Craft Section
+    _setSrc('#craft-main-image', settings.craftImage);
+    _setTxt('#craft-badge-title', settings.craftBadgeTitle);
+    _setTxt('#craft-badge-subtitle', settings.craftBadgeSubtitle);
+    _setTxt('#craft-subtitle', settings.craftSubtitle);
+    _setTxt('#craft-heading', settings.craftHeading);
+    _setTxt('#craft-text1', settings.craftText1);
+    _setTxt('#craft-text2', settings.craftText2);
+    _setTxt('#craft-stat1-val', settings.craftStat1Val);
+    _setTxt('#craft-stat1-label', settings.craftStat1Label);
+    _setTxt('#craft-stat2-val', settings.craftStat2Val);
+    _setTxt('#craft-stat2-label', settings.craftStat2Label);
+    _setTxt('#craft-stat3-val', settings.craftStat3Val);
+    _setTxt('#craft-stat3-label', settings.craftStat3Label);
+
+    // 4. About Us Page
+    _setTxt('#about-brand-quote', settings.aboutQuote);
+    _setTxt('#about-section-subtitle', settings.aboutSubtitle);
+    _setTxt('#about-section-heading', settings.aboutHeading);
+    _setTxt('#about-story-p1', settings.aboutStory1);
+    _setTxt('#about-story-p2', settings.aboutStory2);
+    _setSrc('#about-lab-image', settings.aboutImage);
+
+    _setTxt('#about-pillar1-title', settings.pillar1Title);
+    _setTxt('#about-pillar1-text', settings.pillar1Text);
+    _setTxt('#about-pillar2-title', settings.pillar2Title);
+    _setTxt('#about-pillar2-text', settings.pillar2Text);
+    _setTxt('#about-pillar3-title', settings.pillar3Title);
+    _setTxt('#about-pillar3-text', settings.pillar3Text);
+
+    // Legacy fallback for about story
     const aboutParas = document.querySelectorAll('.philosophy-grid p');
-    if (aboutParas[0] && settings.aboutStory1) aboutParas[0].textContent = settings.aboutStory1;
-    if (aboutParas[1] && settings.aboutStory2) aboutParas[1].textContent = settings.aboutStory2;
-
-    const quoteEl = document.querySelector('.page-header p');
-    if (quoteEl && settings.aboutQuote && window.location.pathname.includes('about')) {
-      quoteEl.textContent = settings.aboutQuote;
+    if (aboutParas[0] && settings.aboutStory1 && !document.getElementById('about-story-p1')) {
+      aboutParas[0].textContent = settings.aboutStory1;
     }
+    if (aboutParas[1] && settings.aboutStory2 && !document.getElementById('about-story-p2')) {
+      aboutParas[1].textContent = settings.aboutStory2;
+    }
+
+    // 5. Contact Page
+    _setTxt('#contact-address-text', settings.contactAddress);
+    if (settings.contactPhone1) {
+      const p1 = document.getElementById('contact-phone-1');
+      if (p1) {
+        p1.textContent = settings.contactPhone1;
+        p1.href = 'tel:' + settings.contactPhone1.replace(/\s+/g, '');
+      }
+    }
+    if (settings.contactPhone2) {
+      const p2 = document.getElementById('contact-phone-2');
+      if (p2) {
+        p2.textContent = settings.contactPhone2;
+        p2.href = 'tel:' + settings.contactPhone2.replace(/\s+/g, '');
+      }
+    }
+    if (settings.contactEmail) {
+      const em = document.getElementById('contact-email-link');
+      if (em) {
+        em.textContent = settings.contactEmail;
+        em.href = 'mailto:' + settings.contactEmail;
+      }
+    }
+    if (settings.contactInstagram) {
+      _setTxt('#contact-insta-link', settings.contactInstagram);
+    }
+    if (settings.contactInstagramUrl) {
+      const ig = document.getElementById('contact-insta-link');
+      if (ig) ig.href = settings.contactInstagramUrl;
+    }
+    _setTxt('#contact-hours-text', settings.contactHours);
   }
 
   // ════════════════════════════════════════════════════
