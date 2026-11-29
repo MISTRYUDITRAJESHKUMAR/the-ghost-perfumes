@@ -80,27 +80,58 @@
           <div class="filter-group">
             <h3 class="filter-title">Essence Realm</h3>
             <div class="filter-options">
-              <button class="btn btn--outline btn--sm btn--block active" data-category="all" style="margin-bottom:0.5rem;text-align:left;justify-content:flex-start;">
-                All Fragrances
+              <button type="button" class="filter-category-btn active" data-category="all">
+                <span><i class="fas fa-sparkles" style="margin-right:0.4rem;color:var(--accent-gold);"></i> All Fragrances</span>
+                <span class="filter-count" id="count-all">0</span>
               </button>
-              <button class="btn btn--outline btn--sm btn--block" data-category="men" style="margin-bottom:0.5rem;text-align:left;justify-content:flex-start;">
-                Men's Dark Woods
+              <button type="button" class="filter-category-btn" data-category="unisex">
+                <span><i class="fas fa-infinity" style="margin-right:0.4rem;color:#a855f7;"></i> Unisex Pure Alchemy</span>
+                <span class="filter-count" id="count-unisex">0</span>
               </button>
-              <button class="btn btn--outline btn--sm btn--block" data-category="women" style="margin-bottom:0.5rem;text-align:left;justify-content:flex-start;">
-                Women's Night Florals
+              <button type="button" class="filter-category-btn" data-category="men">
+                <span><i class="fas fa-moon" style="margin-right:0.4rem;color:#3b82f6;"></i> Men's Dark Woods</span>
+                <span class="filter-count" id="count-men">0</span>
               </button>
-              <button class="btn btn--outline btn--sm btn--block" data-category="unisex" style="text-align:left;justify-content:flex-start;">
-                Unisex Pure Alchemy
+              <button type="button" class="filter-category-btn" data-category="women">
+                <span><i class="fas fa-feather" style="margin-right:0.4rem;color:#ec4899;"></i> Women's Night Florals</span>
+                <span class="filter-count" id="count-women">0</span>
               </button>
             </div>
           </div>
 
           <div class="filter-group">
-            <h3 class="filter-title">Price Range (₹)</h3>
-            <div style="display:flex;gap:0.75rem;align-items:center;">
-              <input type="number" id="price-min" placeholder="Min ₹" min="0" style="width:100%;padding:0.6rem;background:rgba(255,255,255,0.05);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:#fff;">
-              <span>—</span>
-              <input type="number" id="price-max" placeholder="Max ₹" min="0" style="width:100%;padding:0.6rem;background:rgba(255,255,255,0.05);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);color:#fff;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+              <h3 class="filter-title" style="margin-bottom:0;">Price Realm (₹)</h3>
+              <button type="button" id="price-clear-btn" class="filter-reset-link" style="background:none;border:none;color:var(--accent-gold);font-size:0.75rem;cursor:pointer;padding:0;display:none;">Clear</button>
+            </div>
+
+            <!-- Quick price pills -->
+            <div class="price-quick-pills">
+              <button type="button" class="price-pill active" data-min="0" data-max="999999">All</button>
+              <button type="button" class="price-pill" data-min="0" data-max="500">Under ₹500</button>
+              <button type="button" class="price-pill" data-min="500" data-max="600">₹500 - ₹600</button>
+              <button type="button" class="price-pill" data-min="600" data-max="999999">₹600+</button>
+            </div>
+
+            <div class="price-inputs-row">
+              <div class="price-input-wrap">
+                <span class="price-currency">₹</span>
+                <input type="number" id="price-min" placeholder="Min" min="0" step="50">
+              </div>
+              <span class="price-separator">—</span>
+              <div class="price-input-wrap">
+                <span class="price-currency">₹</span>
+                <input type="number" id="price-max" placeholder="Max" min="0" step="50">
+              </div>
+            </div>
+
+            <div style="display:flex;gap:0.5rem;margin-top:0.75rem;">
+              <button type="button" id="price-apply" class="btn btn--primary btn--sm btn--block" style="font-size:0.78rem;padding:0.6rem 0.8rem;">
+                <i class="fas fa-filter"></i> Apply Filter
+              </button>
+              <button type="button" id="filter-reset-all" class="btn btn--outline btn--sm" style="font-size:0.78rem;padding:0.6rem 0.8rem;white-space:nowrap;" title="Reset all filters">
+                <i class="fas fa-rotate-left"></i>
+              </button>
             </div>
           </div>
 

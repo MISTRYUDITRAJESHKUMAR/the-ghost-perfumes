@@ -14,9 +14,15 @@
         display: flex;
         gap: 0.5rem;
         margin-bottom: 1.5rem;
-        flex-wrap: wrap;
+        overflow-x: auto;
+        flex-wrap: nowrap;
         border-bottom: 1px solid var(--admin-border);
         padding-bottom: 0.75rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .settings-tabs::-webkit-scrollbar {
+        display: none;
       }
       .settings-tab-btn {
         background: rgba(255, 255, 255, 0.04);
@@ -30,6 +36,8 @@
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
+        flex-shrink: 0;
+        white-space: nowrap;
         transition: all 0.2s ease;
       }
       .settings-tab-btn:hover {
@@ -38,11 +46,14 @@
         border-color: rgba(212, 175, 55, 0.3);
       }
       .settings-tab-btn.active {
-        background: var(--accent-gold);
-        color: #0b0914;
-        font-weight: 600;
-        border-color: var(--accent-gold);
-        box-shadow: 0 0 15px rgba(212, 175, 55, 0.35);
+        background: linear-gradient(135deg, #d4af37, #f3e5ab, #c9a84c) !important;
+        color: #0b0914 !important;
+        font-weight: 700 !important;
+        border-color: #d4af37 !important;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4) !important;
+      }
+      .settings-tab-btn.active i {
+        color: #0b0914 !important;
       }
       .settings-panel {
         display: none;

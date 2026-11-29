@@ -292,9 +292,13 @@ const GhostProducts = (function () {
     if (!container) return;
     if (!products.length) {
       container.innerHTML = `
-        <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 1rem;">
-          <i class="fas fa-ghost" style="font-size: 3rem; color: var(--accent-purple); margin-bottom: 1rem;"></i>
-          <p style="font-size: 1.2rem; color: var(--text-secondary);">No spectral fragrances found in this realm.</p>
+        <div style="grid-column: 1 / -1; text-align: center; padding: 4.5rem 1rem; background: rgba(18, 16, 26, 0.4); border: 1px dashed var(--border-subtle); border-radius: var(--radius-lg);">
+          <i class="fas fa-flask" style="font-size: 2.8rem; color: var(--accent-gold); margin-bottom: 1rem; opacity: 0.75;"></i>
+          <h3 style="font-family: var(--font-display, serif); font-size: 1.25rem; color: var(--text-primary); margin-bottom: 0.5rem;">No Distillations Found</h3>
+          <p style="font-size: 0.9rem; color: var(--text-secondary); max-width: 420px; margin: 0 auto 1.5rem;">No fragrances match your selected category or price realm. Expand your search to reveal hidden elixirs.</p>
+          <button type="button" class="btn btn--outline btn--sm" onclick="const r = document.getElementById('filter-reset-all'); if (r) r.click(); else window.location.href='shop.html';" style="font-size: 0.8rem; padding: 0.6rem 1.2rem;">
+            <i class="fas fa-rotate-left"></i> Reset All Filters
+          </button>
         </div>`;
       return;
     }

@@ -38,6 +38,7 @@
         if (path.includes('add-product')) return 'add-product';
         if (path.includes('products')) return 'products';
         if (path.includes('orders')) return 'orders';
+        if (path.includes('settings')) return 'settings';
         return 'dashboard';
     }
 

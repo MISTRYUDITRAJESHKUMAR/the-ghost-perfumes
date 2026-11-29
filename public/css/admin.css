@@ -20,6 +20,8 @@
     --admin-primary: #c9a84c;
     --admin-primary-dark: #a8893f;
     --admin-primary-glow: rgba(201, 168, 76, 0.15);
+    --accent-gold: #c9a84c;
+    --accent-gold-glow: rgba(201, 168, 76, 0.35);
 
     --admin-success: #2ecc71;
     --admin-warning: #f39c12;
