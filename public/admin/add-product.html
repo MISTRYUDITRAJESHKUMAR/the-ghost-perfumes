@@ -289,24 +289,6 @@
     <script src="../js/auth.js"></script>
     <script src="../js/products.js"></script>
     <script src="../js/admin.js"></script>
-    <script>
-      // ── Strict Admin Gate ──────────────────────────────────────
-      (function() {
-        var ADMIN_WHITELIST = [
-          'uditrmistry@gmail.com',
-          'uditmistryrajeshkumar@gmail.com',
-          'nayakaditya736@gmail.com'
-        ];
-        try {
-          var saved = JSON.parse(localStorage.getItem('ghost_auth_user') || 'null');
-          var email = saved && saved.email ? saved.email.trim().toLowerCase() : '';
-          if (!email || ADMIN_WHITELIST.indexOf(email) === -1) {
-            window.location.replace('../login.html?admin=required');
-          }
-        } catch(e) {
-          window.location.replace('../login.html?admin=required');
-        }
-      })();
-    </script>
+    
 </body>
 </html>
