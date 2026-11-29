@@ -1048,13 +1048,20 @@
             });
             updated.updatedAt = new Date().toISOString();
 
-            // 1. PRIMARY: Firebase RTDB
+            // 1. PRIMARY: Firebase RTDB (save to both /settings.json and /storeSettings.json)
             try {
-              await fetch(RTDB_URL + '/settings.json', {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(updated)
-              });
+              await Promise.all([
+                fetch(RTDB_URL + '/settings.json', {
+                  method: 'PUT',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(updated)
+                }),
+                fetch(RTDB_URL + '/storeSettings.json', {
+                  method: 'PUT',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(updated)
+                })
+              ]);
             } catch(rtdbErr) {
               console.warn('[Settings] RTDB save note:', rtdbErr);
             }

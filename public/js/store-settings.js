@@ -19,18 +19,35 @@
         } catch(e) {}
         if (settings) applySettings(settings);
 
-        // 2. Fetch fresh from RTDB (Realtime Database)
-        fetch(RTDB_URL + '/storeSettings.json')
-            .then(function(r) { return r.json(); })
-            .then(function(data) {
-                if (data && typeof data === 'object') {
-                    applySettings(data);
-                    localStorage.setItem('ghost_store_settings', JSON.stringify(data));
-                }
-            })
-            .catch(function(err) {
-                console.warn('[StoreSettings] RTDB fetch notice:', err);
-            });
+        // 2. Realtime listener via Firebase RTDB SDK
+        try {
+            if (typeof GhostFirebase !== 'undefined' && GhostFirebase.rtdb) {
+                GhostFirebase.rtdb.ref('settings').on('value', function(snapshot) {
+                    var val = snapshot.val();
+                    if (val && typeof val === 'object') {
+                        applySettings(val);
+                        localStorage.setItem('ghost_store_settings', JSON.stringify(val));
+                    }
+                });
+            }
+        } catch(_) {}
+
+        // 3. Direct REST fetch to RTDB (always works on Vercel)
+        Promise.all([
+            fetch(RTDB_URL + '/settings.json').then(function(r) { return r.json(); }).catch(function() { return null; }),
+            fetch(RTDB_URL + '/storeSettings.json').then(function(r) { return r.json(); }).catch(function() { return null; })
+        ]).then(function(results) {
+            var s1 = results[0];
+            var s2 = results[1];
+            // Prefer whichever has valid craftImage
+            var data = (s1 && s1.craftImage) ? s1 : (s2 || s1);
+            if (data && typeof data === 'object') {
+                applySettings(data);
+                localStorage.setItem('ghost_store_settings', JSON.stringify(data));
+            }
+        }).catch(function(err) {
+            console.warn('[StoreSettings] RTDB fetch notice:', err);
+        });
     }
 
     function applySettings(s) {
@@ -156,6 +173,12 @@
         var el = document.querySelector(selector);
         if (el) el.style.backgroundImage = "url('" + value + "')";
     }
+
+    // Expose globally
+    window.GhostStoreSettings = {
+        load: loadStoreSettings,
+        apply: applySettings
+    };
 
     // Run when DOM is ready
     if (document.readyState === 'loading') {

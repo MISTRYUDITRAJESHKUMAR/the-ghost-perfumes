@@ -519,15 +519,16 @@ const GhostApp = (function () {
 
     // 3. Direct REST fetch to RTDB (always works on Vercel)
     try {
-      const resp = await fetch(RTDB_URL + '/settings.json');
-      if (resp.ok) {
-        const val = await resp.json();
-        if (val) {
-          settings = { ...(settings || {}), ...val };
-          localStorage.setItem('ghost_store_settings', JSON.stringify(settings));
-          _renderSettingsDOM(settings);
-          return;
-        }
+      const [s1, s2] = await Promise.all([
+        fetch(RTDB_URL + '/settings.json').then(r => r.json()).catch(() => null),
+        fetch(RTDB_URL + '/storeSettings.json').then(r => r.json()).catch(() => null)
+      ]);
+      const val = (s1 && s1.craftImage) ? s1 : (s2 || s1);
+      if (val) {
+        settings = { ...(settings || {}), ...val };
+        localStorage.setItem('ghost_store_settings', JSON.stringify(settings));
+        _renderSettingsDOM(settings);
+        return;
       }
     } catch (_) {}
 

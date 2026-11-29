@@ -713,20 +713,23 @@
             } catch(e) {}
             if (local) populateForm(local);
 
-            // 2. Load from Firebase RTDB (source of truth)
-            fetch(RTDB_URL + '/storeSettings.json')
-                .then(function(r) { return r.json(); })
-                .then(function(data) {
-                    if (data && typeof data === 'object') {
-                        populateForm(data);
-                        localStorage.setItem('ghost_store_settings', JSON.stringify(data));
-                    } else if (!local) {
-                        populateForm(DEFAULT_SETTINGS);
-                    }
-                })
-                .catch(function() {
-                    if (!local) populateForm(DEFAULT_SETTINGS);
-                });
+            // 2. Load from Firebase RTDB (source of truth) - try settings.json then storeSettings.json
+            Promise.all([
+                fetch(RTDB_URL + '/settings.json').then(function(r) { return r.json(); }).catch(function() { return null; }),
+                fetch(RTDB_URL + '/storeSettings.json').then(function(r) { return r.json(); }).catch(function() { return null; })
+            ]).then(function(results) {
+                var s1 = results[0];
+                var s2 = results[1];
+                var data = (s1 && s1.craftImage) ? s1 : (s2 || s1);
+                if (data && typeof data === 'object') {
+                    populateForm(data);
+                    localStorage.setItem('ghost_store_settings', JSON.stringify(data));
+                } else if (!local) {
+                    populateForm(DEFAULT_SETTINGS);
+                }
+            }).catch(function() {
+                if (!local) populateForm(DEFAULT_SETTINGS);
+            });
         }
 
         function populateForm(data) {
@@ -767,17 +770,32 @@
             var data = gatherFormData();
 
             try {
-                // Save to RTDB
-                await fetch(RTDB_URL + '/storeSettings.json', {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data)
-                });
+                // 1. Save to RTDB (both /settings.json and /storeSettings.json for 100% compatibility)
+                await Promise.all([
+                    fetch(RTDB_URL + '/settings.json', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    }),
+                    fetch(RTDB_URL + '/storeSettings.json', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    })
+                ]);
 
-                // Save to localStorage
+                // 2. Realtime sync via Firebase RTDB SDK if initialized
+                try {
+                    if (typeof GhostFirebase !== 'undefined' && GhostFirebase.rtdb) {
+                        GhostFirebase.rtdb.ref('settings').set(data);
+                        GhostFirebase.rtdb.ref('storeSettings').set(data);
+                    }
+                } catch(_) {}
+
+                // 3. Save to localStorage
                 localStorage.setItem('ghost_store_settings', JSON.stringify(data));
 
-                // Also try server API
+                // 4. Also try server API
                 try {
                     await fetch('/api/admin/settings', {
                         method: 'PUT',
