@@ -3,33 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Content & Visual Assets Manager — THE GHOST PERFUMES Admin</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Store Content & Images — THE GHOST PERFUMES Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/admin.css">
     <style>
+      /* ── Settings Tab System ── */
       .settings-tabs {
         display: flex;
         gap: 0.5rem;
         margin-bottom: 1.5rem;
         overflow-x: auto;
         flex-wrap: nowrap;
-        border-bottom: 1px solid var(--admin-border);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
         padding-bottom: 0.75rem;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
       }
-      .settings-tabs::-webkit-scrollbar {
-        display: none;
-      }
+      .settings-tabs::-webkit-scrollbar { display: none; }
       .settings-tab-btn {
         background: rgba(255, 255, 255, 0.04);
-        border: 1px solid var(--admin-border);
-        color: var(--admin-text-dim);
+        border: 1px solid rgba(255,255,255,0.08);
+        color: rgba(255,255,255,0.5);
         padding: 0.65rem 1.25rem;
-        border-radius: var(--radius-sm);
+        border-radius: 8px;
         cursor: pointer;
         font-size: 0.9rem;
         font-weight: 500;
@@ -39,6 +36,7 @@
         flex-shrink: 0;
         white-space: nowrap;
         transition: all 0.2s ease;
+        font-family: 'Raleway', sans-serif;
       }
       .settings-tab-btn:hover {
         background: rgba(212, 175, 55, 0.1);
@@ -46,113 +44,113 @@
         border-color: rgba(212, 175, 55, 0.3);
       }
       .settings-tab-btn.active {
-        background: linear-gradient(135deg, #d4af37, #f3e5ab, #c9a84c) !important;
-        color: #0b0914 !important;
-        font-weight: 700 !important;
-        border-color: #d4af37 !important;
-        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4) !important;
+        background: linear-gradient(135deg, #d4af37, #f3e5ab, #c9a84c);
+        color: #0b0914;
+        font-weight: 700;
+        border-color: #d4af37;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
       }
-      .settings-tab-btn.active i {
-        color: #0b0914 !important;
-      }
-      .settings-panel {
-        display: none;
-      }
-      .settings-panel.active {
-        display: block;
-      }
+      .settings-tab-btn.active i { color: #0b0914; }
+      .settings-panel { display: none; }
+      .settings-panel.active { display: block; }
+
+      /* ── Upload Box ── */
       .asset-upload-box {
         display: flex;
         gap: 1.25rem;
         align-items: center;
         background: rgba(18, 16, 26, 0.75);
-        border: 1px solid var(--admin-border);
-        border-radius: var(--radius-md);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 10px;
         padding: 1.25rem;
         margin-bottom: 1.5rem;
       }
       .asset-preview {
-        width: 120px;
-        height: 120px;
-        border-radius: var(--radius-sm);
-        border: 1.5px solid var(--border-glow);
+        width: 120px; height: 120px;
+        border-radius: 8px;
+        border: 1.5px solid rgba(212,175,55,0.3);
         background: #0d0a14;
         overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        display: flex; align-items: center; justify-content: center;
         flex-shrink: 0;
-        position: relative;
       }
-      .asset-preview img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .asset-controls {
-        flex-grow: 1;
-      }
+      .asset-preview img { width: 100%; height: 100%; object-fit: cover; }
+      .asset-controls { flex-grow: 1; }
       .file-upload-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
+        display: inline-flex; align-items: center; gap: 0.5rem;
         background: rgba(179, 136, 255, 0.15);
         border: 1px solid rgba(179, 136, 255, 0.35);
         color: #d8b4fe;
         padding: 0.45rem 1rem;
-        border-radius: var(--radius-sm);
+        border-radius: 8px;
         cursor: pointer;
-        font-size: 0.85rem;
-        font-weight: 500;
+        font-size: 0.85rem; font-weight: 500;
         transition: all 0.2s ease;
       }
-      .file-upload-btn:hover {
-        background: rgba(179, 136, 255, 0.3);
-        color: #fff;
-      }
-      .grid-3-col {
+      .file-upload-btn:hover { background: rgba(179, 136, 255, 0.3); color: #fff; }
+
+      /* ── Grid Helpers ── */
+      .grid-3-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+      /* ── Settings Form Layout ── */
+      .settings-layout {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1rem;
+        grid-template-columns: 1fr 280px;
+        gap: 1.5rem;
+        align-items: start;
       }
-      .grid-2-col {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
+      .settings-sidebar-panel {
+        position: sticky;
+        top: 1.5rem;
+      }
+
+      /* ── Responsive ── */
+      @media (max-width: 1024px) {
+        .settings-layout { grid-template-columns: 1fr; }
+        .settings-sidebar-panel { position: static; }
       }
       @media (max-width: 900px) {
-        .grid-3-col, .grid-2-col {
-          grid-template-columns: 1fr;
-        }
-        .asset-upload-box {
-          flex-direction: column;
-          align-items: flex-start;
-        }
+        .grid-3-col, .grid-2-col { grid-template-columns: 1fr; }
+        .asset-upload-box { flex-direction: column; align-items: flex-start; }
+      }
+
+      /* ── Toast animation ── */
+      .save-success { animation: savePulse 0.4s ease; }
+      @keyframes savePulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
       }
     </style>
 </head>
 <body class="admin-body">
+
     <!-- Mobile Sidebar Toggle -->
-    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">
+    <button class="sidebar-toggle" id="sidebarToggle">
         <i class="fas fa-bars"></i>
     </button>
+
     <!-- Sidebar Overlay (mobile) -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
-    <!-- Sidebar -->
+
+    <!-- Admin Sidebar (matches orders.html exactly) -->
     <aside class="admin-sidebar" id="adminSidebar">
-        <div class="sidebar-brand">
-            <i class="fas fa-ghost brand-icon"></i>
-            <span class="brand-text">GHOST <span class="brand-sub">PERFUMES</span></span>
-            <span class="brand-badge">ADMIN</span>
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-ghost"></i>
+                <span>Ghost Perfumes</span>
+            </div>
+            <span class="sidebar-badge">Admin</span>
         </div>
 
         <nav class="sidebar-nav">
             <a href="index.html" class="sidebar-link" data-page="dashboard">
-                <i class="fas fa-chart-line"></i>
+                <i class="fas fa-tachometer-alt"></i>
                 <span>Dashboard</span>
             </a>
             <a href="products.html" class="sidebar-link" data-page="products">
-                <i class="fas fa-boxes-stacked"></i>
+                <i class="fas fa-box"></i>
                 <span>Products</span>
             </a>
             <a href="add-product.html" class="sidebar-link" data-page="add-product">
@@ -165,7 +163,7 @@
             </a>
             <a href="settings.html" class="sidebar-link active" data-page="settings">
                 <i class="fas fa-sliders-h"></i>
-                <span>Store Content &amp; Images</span>
+                <span>Store Content</span>
             </a>
         </nav>
 
@@ -175,13 +173,13 @@
                     <i class="fas fa-user-shield"></i>
                 </div>
                 <div class="admin-user-details">
-                    <span class="admin-name" id="adminName">Admin</span>
+                    <span class="admin-name" id="adminName">Master Admin — THE GHOST PERFUMES</span>
                     <span class="admin-role">Administrator</span>
                 </div>
             </div>
-            <a href="../index.html" class="sidebar-link" target="_blank">
+            <a href="../index.html" class="sidebar-link">
                 <i class="fas fa-store"></i>
-                <span>View Storefront</span>
+                <span>View Store</span>
             </a>
             <button class="sidebar-link logout-btn" id="adminLogoutBtn">
                 <i class="fas fa-sign-out-alt"></i>
@@ -194,381 +192,376 @@
     <main class="admin-main">
         <header class="admin-topbar">
             <div class="topbar-left">
-                <h1 class="page-title">Website Content &amp; Visual Assets Manager</h1>
-                <p class="page-subtitle">Customize all perfume images, headlines, categories, brand story &amp; atelier info across the entire website</p>
+                <h1 class="page-title">Store Content & Images</h1>
+                <p class="page-subtitle">Customize homepage images, headlines, categories & contact info</p>
             </div>
             <div class="topbar-right">
-                <a href="../index.html" class="btn-admin btn-admin--outline" target="_blank">
-                    <i class="fas fa-external-link-alt"></i> Preview Storefront
-                </a>
+                <div class="topbar-date">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span id="currentDate"></span>
+                </div>
             </div>
         </header>
 
         <!-- Navigation Tabs -->
-        <div class="settings-tabs">
+        <div class="settings-tabs" id="settingsTabs">
             <button type="button" class="settings-tab-btn active" data-tab="tab-craft-categories">
-                <i class="fas fa-wand-magic-sparkles"></i> 1. Homepage Craft &amp; Categories
+                <i class="fas fa-wand-magic-sparkles"></i> 1. Craft & Categories
             </button>
             <button type="button" class="settings-tab-btn" data-tab="tab-hero">
-                <i class="fas fa-star"></i> 2. Homepage Hero &amp; Tagline
+                <i class="fas fa-star"></i> 2. Hero & Tagline
             </button>
             <button type="button" class="settings-tab-btn" data-tab="tab-about">
-                <i class="fas fa-book-open"></i> 3. About Us &amp; Lab Photo
+                <i class="fas fa-book-open"></i> 3. About Us & Lab
             </button>
             <button type="button" class="settings-tab-btn" data-tab="tab-contact">
-                <i class="fas fa-location-dot"></i> 4. Concierge &amp; Contact Info
+                <i class="fas fa-location-dot"></i> 4. Contact Info
             </button>
         </div>
 
-        <div class="form-container">
-            <form id="storeSettingsForm" class="admin-form" novalidate>
-                <div class="form-grid">
-                    <!-- Left Column: Dynamic Tabs Content -->
-                    <div class="form-column">
+        <div class="settings-layout">
+            <!-- Left: Tab Content -->
+            <div class="settings-content">
+                <form id="storeSettingsForm" novalidate>
 
-                        <!-- TAB 1: HOMEPAGE CRAFT & CATEGORIES -->
-                        <div id="tab-craft-categories" class="settings-panel active">
-                            <!-- Supernatural Craft Section -->
-                            <section class="admin-card">
-                                <div class="admin-card__header">
-                                    <h2 class="admin-card__title">
-                                        <i class="fas fa-fire-flame-curved"></i> Supernatural Craft Section ("Born from Shadows, Wearable as Light")
-                                    </h2>
-                                </div>
-                                <div class="admin-card__body">
-                                    <!-- Craft Image Upload Box -->
-                                    <label class="form-label">Craft Flacon Main Feature Photo <span class="required">*</span></label>
-                                    <div class="asset-upload-box">
-                                        <div class="asset-preview">
-                                            <img id="craftImagePreview" src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=900&q=80" alt="Craft Feature Preview">
-                                        </div>
-                                        <div class="asset-controls">
-                                            <label class="file-upload-btn">
-                                                <i class="fas fa-camera"></i> Upload Photo from Device (Phone / PC)
-                                                <input type="file" accept="image/*" class="device-image-input" data-input-target="craftImage" data-preview-target="craftImagePreview" style="display:none;">
-                                            </label>
-                                            <div style="margin-top: 0.6rem;">
-                                                <input type="url" id="craftImage" class="form-input form-input--sm preview-sync-input" data-preview-target="craftImagePreview" placeholder="Or paste image URL (https://...)">
-                                                <span class="form-hint">Photos uploaded from phone are automatically optimized to load super fast!</span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="grid-2-col">
-                                        <div class="form-group">
-                                            <label for="craftBadgeTitle" class="form-label">Floating Badge Title</label>
-                                            <input type="text" id="craftBadgeTitle" class="form-input" placeholder="e.g. Hand-Poured">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="craftBadgeSubtitle" class="form-label">Floating Badge Subtitle</label>
-                                            <input type="text" id="craftBadgeSubtitle" class="form-input" placeholder="e.g. Numbered editions aged under starlight.">
-                                        </div>
-                                    </div>
-
-                                    <div class="grid-2-col">
-                                        <div class="form-group">
-                                            <label for="craftSubtitle" class="form-label">Section Golden Subtitle</label>
-                                            <input type="text" id="craftSubtitle" class="form-input" placeholder="e.g. Our Supernatural Craft">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="craftHeading" class="form-label">Section Main Headline</label>
-                                            <input type="text" id="craftHeading" class="form-input" placeholder="e.g. Born from Shadows, Wearable as Light">
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="craftText1" class="form-label">Craft Story Paragraph 1</label>
-                                        <textarea id="craftText1" class="form-input form-textarea" rows="3" placeholder="Enter paragraph 1..."></textarea>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="craftText2" class="form-label">Craft Story Paragraph 2</label>
-                                        <textarea id="craftText2" class="form-input form-textarea" rows="3" placeholder="Enter paragraph 2..."></textarea>
-                                    </div>
-
-                                    <label class="form-label" style="margin-top: 1rem;">Key Metrics / Statistics</label>
-                                    <div class="grid-3-col">
-                                        <div class="form-group">
-                                            <input type="text" id="craftStat1Val" class="form-input" placeholder="Value (e.g. 0%)">
-                                            <input type="text" id="craftStat1Label" class="form-input" style="margin-top: 5px;" placeholder="Label (e.g. Synthetic Fillers)">
-                                        </div>
-                                        <div class="form-group">
-                                            <input type="text" id="craftStat2Val" class="form-input" placeholder="Value (e.g. 80+) ">
-                                            <input type="text" id="craftStat2Label" class="form-input" style="margin-top: 5px;" placeholder="Label (e.g. Global Rare Botanicals)">
-                                        </div>
-                                        <div class="form-group">
-                                            <input type="text" id="craftStat3Val" class="form-input" placeholder="Value (e.g. 7)">
-                                            <input type="text" id="craftStat3Label" class="form-input" style="margin-top: 5px;" placeholder="Label (e.g. Moon Ageing Cycles)">
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-
-                            <!-- Explore by Essence (Categories) Section -->
-                            <section class="admin-card" style="margin-top: 1.5rem;">
-                                <div class="admin-card__header">
-                                    <h2 class="admin-card__title">
-                                        <i class="fas fa-layer-group"></i> Homepage Categories Section ("Explore by Essence")
-                                    </h2>
-                                </div>
-                                <div class="admin-card__body">
-                                    <!-- Men Category Card -->
-                                    <h3 style="font-size: 1rem; color: var(--accent-gold); margin-bottom: 0.75rem;">1. "For Men" Category Card</h3>
-                                    <div class="asset-upload-box">
-                                        <div class="asset-preview">
-                                            <img id="categoryMenImagePreview" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80" alt="Men Category Preview">
-                                        </div>
-                                        <div class="asset-controls">
-                                            <label class="file-upload-btn">
-                                                <i class="fas fa-camera"></i> Upload Photo from Device
-                                                <input type="file" accept="image/*" class="device-image-input" data-input-target="categoryMenImage" data-preview-target="categoryMenImagePreview" style="display:none;">
-                                            </label>
-                                            <div style="margin-top: 0.6rem;">
-                                                <input type="url" id="categoryMenImage" class="form-input form-input--sm preview-sync-input" data-preview-target="categoryMenImagePreview" placeholder="Or paste image URL">
-                                            </div>
-                                            <div class="grid-2-col" style="margin-top: 0.6rem;">
-                                                <input type="text" id="categoryMenTitle" class="form-input form-input--sm" placeholder="Title (e.g. For Men)">
-                                                <input type="text" id="categoryMenSubtitle" class="form-input form-input--sm" placeholder="Subtitle (e.g. Dark Wood & Smoke)">
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Women Category Card -->
-                                    <h3 style="font-size: 1rem; color: var(--accent-gold); margin-bottom: 0.75rem;">2. "For Women" Category Card</h3>
-                                    <div class="asset-upload-box">
-                                        <div class="asset-preview">
-                                            <img id="categoryWomenImagePreview" src="https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80" alt="Women Category Preview">
-                                        </div>
-                                        <div class="asset-controls">
-                                            <label class="file-upload-btn">
-                                                <i class="fas fa-camera"></i> Upload Photo from Device
-                                                <input type="file" accept="image/*" class="device-image-input" data-input-target="categoryWomenImage" data-preview-target="categoryWomenImagePreview" style="display:none;">
-                                            </label>
-                                            <div style="margin-top: 0.6rem;">
-                                                <input type="url" id="categoryWomenImage" class="form-input form-input--sm preview-sync-input" data-preview-target="categoryWomenImagePreview" placeholder="Or paste image URL">
-                                            </div>
-                                            <div class="grid-2-col" style="margin-top: 0.6rem;">
-                                                <input type="text" id="categoryWomenTitle" class="form-input form-input--sm" placeholder="Title (e.g. For Women)">
-                                                <input type="text" id="categoryWomenSubtitle" class="form-input form-input--sm" placeholder="Subtitle (e.g. Spectral Florals & Amber)">
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Unisex Category Card -->
-                                    <h3 style="font-size: 1rem; color: var(--accent-gold); margin-bottom: 0.75rem;">3. "Unisex Haute" Category Card</h3>
-                                    <div class="asset-upload-box">
-                                        <div class="asset-preview">
-                                            <img id="categoryUnisexImagePreview" src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80" alt="Unisex Category Preview">
-                                        </div>
-                                        <div class="asset-controls">
-                                            <label class="file-upload-btn">
-                                                <i class="fas fa-camera"></i> Upload Photo from Device
-                                                <input type="file" accept="image/*" class="device-image-input" data-input-target="categoryUnisexImage" data-preview-target="categoryUnisexImagePreview" style="display:none;">
-                                            </label>
-                                            <div style="margin-top: 0.6rem;">
-                                                <input type="url" id="categoryUnisexImage" class="form-input form-input--sm preview-sync-input" data-preview-target="categoryUnisexImagePreview" placeholder="Or paste image URL">
-                                            </div>
-                                            <div class="grid-2-col" style="margin-top: 0.6rem;">
-                                                <input type="text" id="categoryUnisexTitle" class="form-input form-input--sm" placeholder="Title (e.g. Unisex Haute)">
-                                                <input type="text" id="categoryUnisexSubtitle" class="form-input form-input--sm" placeholder="Subtitle (e.g. Rare Pure Alchemy)">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-
-                        <!-- TAB 2: HOMEPAGE HERO SECTION -->
-                        <div id="tab-hero" class="settings-panel">
-                            <section class="admin-card">
-                                <div class="admin-card__header">
-                                    <h2 class="admin-card__title">
-                                        <i class="fas fa-crown"></i> Home Page Hero Section
-                                    </h2>
-                                </div>
-                                <div class="admin-card__body">
-                                    <div class="form-group">
-                                        <label for="heroTagline" class="form-label">Hero Small Tagline (Golden Subtitle)</label>
-                                        <input type="text" id="heroTagline" class="form-input" placeholder="e.g. Ethereal Haute Parfumerie">
-                                        <span class="form-hint">Appears above the central headline in gold uppercase lettering</span>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="heroTitle" class="form-label">Hero Main Title (Headline) <span class="required">*</span></label>
-                                        <input type="text" id="heroTitle" class="form-input" required placeholder="e.g. Where Fragrance Meets the Ethereal">
-                                        <span class="form-hint">The central 3D animated headline on the homepage</span>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="heroDescription" class="form-label">Hero Description Paragraph</label>
-                                        <textarea id="heroDescription" class="form-input form-textarea" rows="4" placeholder="Rare phantom botanicals, midnight smoke, and obsidian flacons distilled in darkness."></textarea>
-                                        <span class="form-hint">Subtitle paragraph displayed below the headline</span>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-
-                        <!-- TAB 3: ABOUT US & LAB PHOTO -->
-                        <div id="tab-about" class="settings-panel">
-                            <section class="admin-card">
-                                <div class="admin-card__header">
-                                    <h2 class="admin-card__title">
-                                        <i class="fas fa-flask"></i> About Us Page &amp; Laboratory Assets
-                                    </h2>
-                                </div>
-                                <div class="admin-card__body">
-                                    <div class="form-group">
-                                        <label for="aboutQuote" class="form-label">Brand Philosophy Header Quote</label>
-                                        <input type="text" id="aboutQuote" class="form-input" placeholder='e.g. "We believe true luxury does not shout..."'>
-                                    </div>
-
-                                    <label class="form-label">Alchemist Laboratory Feature Photo</label>
-                                    <div class="asset-upload-box">
-                                        <div class="asset-preview">
-                                            <img id="aboutImagePreview" src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80" alt="About Lab Preview">
-                                        </div>
-                                        <div class="asset-controls">
-                                            <label class="file-upload-btn">
-                                                <i class="fas fa-camera"></i> Upload Photo from Device
-                                                <input type="file" accept="image/*" class="device-image-input" data-input-target="aboutImage" data-preview-target="aboutImagePreview" style="display:none;">
-                                            </label>
-                                            <div style="margin-top: 0.6rem;">
-                                                <input type="url" id="aboutImage" class="form-input form-input--sm preview-sync-input" data-preview-target="aboutImagePreview" placeholder="Or paste image URL">
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="grid-2-col">
-                                        <div class="form-group">
-                                            <label for="aboutSubtitle" class="form-label">Story Section Subtitle</label>
-                                            <input type="text" id="aboutSubtitle" class="form-input" placeholder="e.g. Distillation of the Unseen">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="aboutHeading" class="form-label">Story Main Heading</label>
-                                            <input type="text" id="aboutHeading" class="form-input" placeholder="e.g. Crafted in Darkness, Revealed in Heat">
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="aboutStory1" class="form-label">Origin Story Paragraph 1</label>
-                                        <textarea id="aboutStory1" class="form-input form-textarea" rows="3" placeholder="Enter origin story..."></textarea>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="aboutStory2" class="form-label">Craft Process Paragraph 2</label>
-                                        <textarea id="aboutStory2" class="form-input form-textarea" rows="3" placeholder="Enter process and philosophy..."></textarea>
-                                    </div>
-
-                                    <h3 style="font-size: 1rem; color: var(--accent-gold); margin: 1.5rem 0 0.75rem;">3 Brand Pillars</h3>
-                                    <div class="form-group">
-                                        <label for="pillar1Title" class="form-label">Pillar 1 (Architecture)</label>
-                                        <input type="text" id="pillar1Title" class="form-input" placeholder="Title (e.g. 3D Bottle Architecture)">
-                                        <textarea id="pillar1Text" class="form-input form-textarea" rows="2" style="margin-top:5px;" placeholder="Description..."></textarea>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="pillar2Title" class="form-label">Pillar 2 (Botanicals)</label>
-                                        <input type="text" id="pillar2Title" class="form-input" placeholder="Title (e.g. Midnight Botanicals)">
-                                        <textarea id="pillar2Text" class="form-input form-textarea" rows="2" style="margin-top:5px;" placeholder="Description..."></textarea>
-                                    </div>
-
-                                    <div class="form-group">
-                                        <label for="pillar3Title" class="form-label">Pillar 3 (Sillage)</label>
-                                        <input type="text" id="pillar3Title" class="form-input" placeholder="Title (e.g. Infinite Sillage)">
-                                        <textarea id="pillar3Text" class="form-input form-textarea" rows="2" style="margin-top:5px;" placeholder="Description..."></textarea>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-
-                        <!-- TAB 4: CONCIERGE & CONTACT INFO -->
-                        <div id="tab-contact" class="settings-panel">
-                            <section class="admin-card">
-                                <div class="admin-card__header">
-                                    <h2 class="admin-card__title">
-                                        <i class="fas fa-headset"></i> Atelier Concierge &amp; Contact Details
-                                    </h2>
-                                </div>
-                                <div class="admin-card__body">
-                                    <div class="form-group">
-                                        <label for="contactAddress" class="form-label">Studio &amp; Headquarters Address</label>
-                                        <input type="text" id="contactAddress" class="form-input" placeholder="e.g. 239 Anandnagar, Sector-27, Gandhinagar, Gujarat, India">
-                                    </div>
-
-                                    <div class="grid-2-col">
-                                        <div class="form-group">
-                                            <label for="contactPhone1" class="form-label">Direct Concierge Phone / WhatsApp 1</label>
-                                            <input type="text" id="contactPhone1" class="form-input" placeholder="e.g. +91 7874848643">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="contactPhone2" class="form-label">Direct Concierge Phone / WhatsApp 2</label>
-                                            <input type="text" id="contactPhone2" class="form-input" placeholder="e.g. +91 7046626097">
-                                        </div>
-                                    </div>
-
-                                    <div class="grid-2-col">
-                                        <div class="form-group">
-                                            <label for="contactEmail" class="form-label">Official Transmission Email</label>
-                                            <input type="email" id="contactEmail" class="form-input" placeholder="e.g. theghostperfumes@gmail.com">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="contactHours" class="form-label">Support &amp; Concierge Hours</label>
-                                            <input type="text" id="contactHours" class="form-input" placeholder="e.g. 24/7 Ethereal Support">
-                                        </div>
-                                    </div>
-
-                                    <div class="grid-2-col">
-                                        <div class="form-group">
-                                            <label for="contactInstagram" class="form-label">Instagram Handle</label>
-                                            <input type="text" id="contactInstagram" class="form-input" placeholder="e.g. @theghostperfumes">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="contactInstagramUrl" class="form-label">Instagram Direct Link</label>
-                                            <input type="url" id="contactInstagramUrl" class="form-input" placeholder="e.g. https://www.instagram.com/theghostperfumes">
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Save & Actions -->
-                    <div class="form-column form-column--aside">
-                        <section class="admin-card" style="position: sticky; top: 1.5rem;">
+                    <!-- TAB 1: CRAFT & CATEGORIES -->
+                    <div id="tab-craft-categories" class="settings-panel active">
+                        <section class="admin-card">
                             <div class="admin-card__header">
                                 <h2 class="admin-card__title">
-                                    <i class="fas fa-save"></i> Publish Changes
+                                    <i class="fas fa-fire-flame-curved"></i> Supernatural Craft Section
                                 </h2>
                             </div>
                             <div class="admin-card__body">
-                                <button type="submit" class="btn-admin btn-admin--primary btn-admin--full" id="saveSettingsBtn" style="padding: 0.85rem; font-size: 0.95rem;">
-                                    <i class="fas fa-cloud-arrow-up"></i>
-                                    <span>Update Storefront Live</span>
-                                </button>
-                                <a href="../index.html" target="_blank" class="btn-admin btn-admin--outline btn-admin--full" style="margin-top: 10px; text-align: center; text-decoration: none;">
-                                    <i class="fas fa-arrow-up-right-from-square"></i> View Live Website
-                                </a>
-                                <button type="button" class="btn-admin btn-admin--danger btn-admin--full" style="margin-top: 10px;" id="resetDefaultsBtn">
-                                    <i class="fas fa-undo"></i> Reset to Default
-                                </button>
+                                <label class="form-label">Craft Flacon Main Feature Photo <span class="required">*</span></label>
+                                <div class="asset-upload-box">
+                                    <div class="asset-preview">
+                                        <img id="craftImagePreview" src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=900&q=80" alt="Craft Preview">
+                                    </div>
+                                    <div class="asset-controls">
+                                        <label class="file-upload-btn">
+                                            <i class="fas fa-camera"></i> Upload Photo
+                                            <input type="file" accept="image/*" class="device-image-input" data-input-target="craftImage" data-preview-target="craftImagePreview" style="display:none;">
+                                        </label>
+                                        <div style="margin-top: 0.6rem;">
+                                            <input type="url" id="craftImage" class="form-input form-input--sm preview-sync-input" data-preview-target="craftImagePreview" placeholder="Or paste image URL (https://...)">
+                                            <span class="form-hint">Photos uploaded from phone are auto-optimized!</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid-2-col">
+                                    <div class="form-group">
+                                        <label for="craftBadgeTitle" class="form-label">Floating Badge Title</label>
+                                        <input type="text" id="craftBadgeTitle" class="form-input" placeholder="e.g. Hand-Poured">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="craftBadgeSubtitle" class="form-label">Floating Badge Subtitle</label>
+                                        <input type="text" id="craftBadgeSubtitle" class="form-input" placeholder="e.g. Numbered editions aged under starlight.">
+                                    </div>
+                                </div>
+
+                                <div class="grid-2-col">
+                                    <div class="form-group">
+                                        <label for="craftSubtitle" class="form-label">Section Golden Subtitle</label>
+                                        <input type="text" id="craftSubtitle" class="form-input" placeholder="e.g. Our Supernatural Craft">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="craftHeading" class="form-label">Section Main Headline</label>
+                                        <input type="text" id="craftHeading" class="form-input" placeholder="e.g. Born from Shadows, Wearable as Light">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="craftText1" class="form-label">Craft Story Paragraph 1</label>
+                                    <textarea id="craftText1" class="form-input form-textarea" rows="3" placeholder="Enter paragraph 1..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="craftText2" class="form-label">Craft Story Paragraph 2</label>
+                                    <textarea id="craftText2" class="form-input form-textarea" rows="3" placeholder="Enter paragraph 2..."></textarea>
+                                </div>
+
+                                <label class="form-label" style="margin-top: 1rem;">Key Metrics / Statistics</label>
+                                <div class="grid-3-col">
+                                    <div class="form-group">
+                                        <input type="text" id="craftStat1Val" class="form-input" placeholder="Value (e.g. 0%)">
+                                        <input type="text" id="craftStat1Label" class="form-input" style="margin-top: 5px;" placeholder="Label (e.g. Synthetic Fillers)">
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" id="craftStat2Val" class="form-input" placeholder="Value (e.g. 80+)">
+                                        <input type="text" id="craftStat2Label" class="form-input" style="margin-top: 5px;" placeholder="Label (e.g. Global Rare Botanicals)">
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="text" id="craftStat3Val" class="form-input" placeholder="Value (e.g. 7)">
+                                        <input type="text" id="craftStat3Label" class="form-input" style="margin-top: 5px;" placeholder="Label (e.g. Moon Ageing Cycles)">
+                                    </div>
+                                </div>
                             </div>
-                            <div style="border-top: 1px solid var(--admin-border); padding: 1.25rem; font-size: 0.82rem; color: var(--admin-text-dim); line-height: 1.6;">
-                                <p style="margin-bottom: 0.5rem; color: #fff;">
-                                    <i class="fas fa-bolt" style="color: var(--accent-gold);"></i> <strong>Instant Realtime Sync:</strong>
-                                </p>
-                                <p style="margin: 0;">
-                                    All updated photos and stories reflect instantly on mobile and desktop without requiring any redeployment!
-                                </p>
+                        </section>
+
+                        <!-- Categories -->
+                        <section class="admin-card" style="margin-top: 1.5rem;">
+                            <div class="admin-card__header">
+                                <h2 class="admin-card__title">
+                                    <i class="fas fa-layer-group"></i> Homepage Categories ("Explore by Essence")
+                                </h2>
+                            </div>
+                            <div class="admin-card__body">
+                                <!-- Men -->
+                                <h3 style="font-size: 1rem; color: #d4af37; margin-bottom: 0.75rem;">1. "For Men" Category Card</h3>
+                                <div class="asset-upload-box">
+                                    <div class="asset-preview">
+                                        <img id="categoryMenImagePreview" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80" alt="Men Preview">
+                                    </div>
+                                    <div class="asset-controls">
+                                        <label class="file-upload-btn">
+                                            <i class="fas fa-camera"></i> Upload Photo
+                                            <input type="file" accept="image/*" class="device-image-input" data-input-target="categoryMenImage" data-preview-target="categoryMenImagePreview" style="display:none;">
+                                        </label>
+                                        <div style="margin-top: 0.6rem;">
+                                            <input type="url" id="categoryMenImage" class="form-input form-input--sm preview-sync-input" data-preview-target="categoryMenImagePreview" placeholder="Or paste image URL">
+                                        </div>
+                                        <div class="grid-2-col" style="margin-top: 0.6rem;">
+                                            <input type="text" id="categoryMenTitle" class="form-input form-input--sm" placeholder="Title (e.g. For Men)">
+                                            <input type="text" id="categoryMenSubtitle" class="form-input form-input--sm" placeholder="Subtitle (e.g. Dark Wood & Smoke)">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Women -->
+                                <h3 style="font-size: 1rem; color: #d4af37; margin-bottom: 0.75rem;">2. "For Women" Category Card</h3>
+                                <div class="asset-upload-box">
+                                    <div class="asset-preview">
+                                        <img id="categoryWomenImagePreview" src="https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80" alt="Women Preview">
+                                    </div>
+                                    <div class="asset-controls">
+                                        <label class="file-upload-btn">
+                                            <i class="fas fa-camera"></i> Upload Photo
+                                            <input type="file" accept="image/*" class="device-image-input" data-input-target="categoryWomenImage" data-preview-target="categoryWomenImagePreview" style="display:none;">
+                                        </label>
+                                        <div style="margin-top: 0.6rem;">
+                                            <input type="url" id="categoryWomenImage" class="form-input form-input--sm preview-sync-input" data-preview-target="categoryWomenImagePreview" placeholder="Or paste image URL">
+                                        </div>
+                                        <div class="grid-2-col" style="margin-top: 0.6rem;">
+                                            <input type="text" id="categoryWomenTitle" class="form-input form-input--sm" placeholder="Title (e.g. For Women)">
+                                            <input type="text" id="categoryWomenSubtitle" class="form-input form-input--sm" placeholder="Subtitle (e.g. Spectral Florals & Amber)">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Unisex -->
+                                <h3 style="font-size: 1rem; color: #d4af37; margin-bottom: 0.75rem;">3. "Unisex Haute" Category Card</h3>
+                                <div class="asset-upload-box">
+                                    <div class="asset-preview">
+                                        <img id="categoryUnisexImagePreview" src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80" alt="Unisex Preview">
+                                    </div>
+                                    <div class="asset-controls">
+                                        <label class="file-upload-btn">
+                                            <i class="fas fa-camera"></i> Upload Photo
+                                            <input type="file" accept="image/*" class="device-image-input" data-input-target="categoryUnisexImage" data-preview-target="categoryUnisexImagePreview" style="display:none;">
+                                        </label>
+                                        <div style="margin-top: 0.6rem;">
+                                            <input type="url" id="categoryUnisexImage" class="form-input form-input--sm preview-sync-input" data-preview-target="categoryUnisexImagePreview" placeholder="Or paste image URL">
+                                        </div>
+                                        <div class="grid-2-col" style="margin-top: 0.6rem;">
+                                            <input type="text" id="categoryUnisexTitle" class="form-input form-input--sm" placeholder="Title (e.g. Unisex Haute)">
+                                            <input type="text" id="categoryUnisexSubtitle" class="form-input form-input--sm" placeholder="Subtitle (e.g. Rare Pure Alchemy)">
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </section>
                     </div>
-                </div>
-            </form>
+
+                    <!-- TAB 2: HERO -->
+                    <div id="tab-hero" class="settings-panel">
+                        <section class="admin-card">
+                            <div class="admin-card__header">
+                                <h2 class="admin-card__title">
+                                    <i class="fas fa-crown"></i> Home Page Hero Section
+                                </h2>
+                            </div>
+                            <div class="admin-card__body">
+                                <div class="form-group">
+                                    <label for="heroTagline" class="form-label">Hero Small Tagline (Golden Subtitle)</label>
+                                    <input type="text" id="heroTagline" class="form-input" placeholder="e.g. Ethereal Haute Parfumerie">
+                                    <span class="form-hint">Appears above the central headline in gold uppercase</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="heroTitle" class="form-label">Hero Main Title <span class="required">*</span></label>
+                                    <input type="text" id="heroTitle" class="form-input" placeholder="e.g. Where Fragrance Meets the Ethereal">
+                                    <span class="form-hint">The central 3D animated headline on the homepage</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="heroDescription" class="form-label">Hero Description</label>
+                                    <textarea id="heroDescription" class="form-input form-textarea" rows="4" placeholder="Rare phantom botanicals, midnight smoke, and obsidian flacons..."></textarea>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- TAB 3: ABOUT US -->
+                    <div id="tab-about" class="settings-panel">
+                        <section class="admin-card">
+                            <div class="admin-card__header">
+                                <h2 class="admin-card__title">
+                                    <i class="fas fa-flask"></i> About Us Page & Laboratory
+                                </h2>
+                            </div>
+                            <div class="admin-card__body">
+                                <div class="form-group">
+                                    <label for="aboutQuote" class="form-label">Brand Philosophy Quote</label>
+                                    <input type="text" id="aboutQuote" class="form-input" placeholder='e.g. "We believe true luxury does not shout..."'>
+                                </div>
+
+                                <label class="form-label">Lab Feature Photo</label>
+                                <div class="asset-upload-box">
+                                    <div class="asset-preview">
+                                        <img id="aboutImagePreview" src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80" alt="Lab Preview">
+                                    </div>
+                                    <div class="asset-controls">
+                                        <label class="file-upload-btn">
+                                            <i class="fas fa-camera"></i> Upload Photo
+                                            <input type="file" accept="image/*" class="device-image-input" data-input-target="aboutImage" data-preview-target="aboutImagePreview" style="display:none;">
+                                        </label>
+                                        <div style="margin-top: 0.6rem;">
+                                            <input type="url" id="aboutImage" class="form-input form-input--sm preview-sync-input" data-preview-target="aboutImagePreview" placeholder="Or paste image URL">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid-2-col">
+                                    <div class="form-group">
+                                        <label for="aboutSubtitle" class="form-label">Story Section Subtitle</label>
+                                        <input type="text" id="aboutSubtitle" class="form-input" placeholder="e.g. Distillation of the Unseen">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="aboutHeading" class="form-label">Story Main Heading</label>
+                                        <input type="text" id="aboutHeading" class="form-input" placeholder="e.g. Crafted in Darkness, Revealed in Heat">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="aboutStory1" class="form-label">Origin Story Paragraph 1</label>
+                                    <textarea id="aboutStory1" class="form-input form-textarea" rows="3" placeholder="Enter origin story..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="aboutStory2" class="form-label">Craft Process Paragraph 2</label>
+                                    <textarea id="aboutStory2" class="form-input form-textarea" rows="3" placeholder="Enter process and philosophy..."></textarea>
+                                </div>
+
+                                <h3 style="font-size: 1rem; color: #d4af37; margin: 1.5rem 0 0.75rem;">3 Brand Pillars</h3>
+                                <div class="form-group">
+                                    <label for="pillar1Title" class="form-label">Pillar 1 (Architecture)</label>
+                                    <input type="text" id="pillar1Title" class="form-input" placeholder="Title (e.g. 3D Bottle Architecture)">
+                                    <textarea id="pillar1Text" class="form-input form-textarea" rows="2" style="margin-top:5px;" placeholder="Description..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pillar2Title" class="form-label">Pillar 2 (Botanicals)</label>
+                                    <input type="text" id="pillar2Title" class="form-input" placeholder="Title (e.g. Midnight Botanicals)">
+                                    <textarea id="pillar2Text" class="form-input form-textarea" rows="2" style="margin-top:5px;" placeholder="Description..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pillar3Title" class="form-label">Pillar 3 (Sillage)</label>
+                                    <input type="text" id="pillar3Title" class="form-input" placeholder="Title (e.g. Infinite Sillage)">
+                                    <textarea id="pillar3Text" class="form-input form-textarea" rows="2" style="margin-top:5px;" placeholder="Description..."></textarea>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- TAB 4: CONTACT -->
+                    <div id="tab-contact" class="settings-panel">
+                        <section class="admin-card">
+                            <div class="admin-card__header">
+                                <h2 class="admin-card__title">
+                                    <i class="fas fa-headset"></i> Concierge & Contact Details
+                                </h2>
+                            </div>
+                            <div class="admin-card__body">
+                                <div class="form-group">
+                                    <label for="contactAddress" class="form-label">Headquarters Address</label>
+                                    <input type="text" id="contactAddress" class="form-input" placeholder="e.g. 239 Anandnagar, Sector-27, Gandhinagar, Gujarat, India">
+                                </div>
+                                <div class="grid-2-col">
+                                    <div class="form-group">
+                                        <label for="contactPhone1" class="form-label">Phone / WhatsApp 1</label>
+                                        <input type="text" id="contactPhone1" class="form-input" placeholder="e.g. +91 7874848643">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactPhone2" class="form-label">Phone / WhatsApp 2</label>
+                                        <input type="text" id="contactPhone2" class="form-input" placeholder="e.g. +91 7046626097">
+                                    </div>
+                                </div>
+                                <div class="grid-2-col">
+                                    <div class="form-group">
+                                        <label for="contactEmail" class="form-label">Official Email</label>
+                                        <input type="email" id="contactEmail" class="form-input" placeholder="e.g. theghostperfumes@gmail.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactHours" class="form-label">Support Hours</label>
+                                        <input type="text" id="contactHours" class="form-input" placeholder="e.g. 24/7 Ethereal Support">
+                                    </div>
+                                </div>
+                                <div class="grid-2-col">
+                                    <div class="form-group">
+                                        <label for="contactInstagram" class="form-label">Instagram Handle</label>
+                                        <input type="text" id="contactInstagram" class="form-input" placeholder="e.g. @theghostperfumes">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactInstagramUrl" class="form-label">Instagram Direct Link</label>
+                                        <input type="url" id="contactInstagramUrl" class="form-input" placeholder="e.g. https://www.instagram.com/theghostperfumes">
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Sidebar: Publish -->
+            <div class="settings-sidebar-panel">
+                <section class="admin-card">
+                    <div class="admin-card__header">
+                        <h2 class="admin-card__title">
+                            <i class="fas fa-save"></i> Publish Changes
+                        </h2>
+                    </div>
+                    <div class="admin-card__body">
+                        <button type="button" class="btn-admin btn-admin--primary btn-admin--full" id="saveSettingsBtn" style="padding: 0.85rem; font-size: 0.95rem;">
+                            <i class="fas fa-cloud-arrow-up"></i>
+                            <span>Update Storefront Live</span>
+                        </button>
+                        <a href="../index.html" target="_blank" class="btn-admin btn-admin--outline btn-admin--full" style="margin-top: 10px; text-align: center; text-decoration: none;">
+                            <i class="fas fa-arrow-up-right-from-square"></i> View Live Website
+                        </a>
+                        <button type="button" class="btn-admin btn-admin--danger btn-admin--full" style="margin-top: 10px;" id="resetDefaultsBtn">
+                            <i class="fas fa-undo"></i> Reset to Default
+                        </button>
+                    </div>
+                    <div style="border-top: 1px solid rgba(255,255,255,0.08); padding: 1.25rem; font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.6;">
+                        <p style="margin-bottom: 0.5rem; color: #fff;">
+                            <i class="fas fa-bolt" style="color: #d4af37;"></i> <strong>Instant Realtime Sync:</strong>
+                        </p>
+                        <p style="margin: 0;">
+                            All updated photos and stories reflect instantly on mobile and desktop — no redeployment needed!
+                        </p>
+                    </div>
+                </section>
+            </div>
         </div>
     </main>
 
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="admin-loading-overlay" id="adminLoadingOverlay">
+        <div class="admin-spinner">
+            <i class="fas fa-ghost fa-spin"></i>
+            <p>Loading admin panel...</p>
+        </div>
+    </div>
 
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
@@ -579,6 +572,307 @@
     <script src="../js/auth.js"></script>
     <script src="../js/admin.js"></script>
 
-    
+    <!-- Settings Page Logic -->
+    <script>
+    (function() {
+        'use strict';
+
+        const RTDB_URL = 'https://perfume-37ca2-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+        // ── Default settings ──
+        const DEFAULT_SETTINGS = {
+            craftImage: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=900&q=80',
+            craftBadgeTitle: 'Hand-Poured',
+            craftBadgeSubtitle: 'Numbered editions aged under starlight.',
+            craftSubtitle: 'Our Supernatural Craft',
+            craftHeading: 'Born from Shadows, Wearable as Light',
+            craftText1: 'THE GHOST PERFUMES exists at the intersection of haute perfumery and spectral illusion. We do not blend ordinary colognes — we distill memories, phantoms, and ethereal silences.',
+            craftText2: 'Our flacons are engineered with 3D sculpted geometry and capacitive crystal caps that preserve the volatility of rare Himalayan oud, night-blooming jasmine, and white obsidian resin.',
+            craftStat1Val: '0%', craftStat1Label: 'Synthetic Fillers',
+            craftStat2Val: '80+', craftStat2Label: 'Global Rare Botanicals',
+            craftStat3Val: '7', craftStat3Label: 'Moon Ageing Cycles',
+            categoryMenImage: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80',
+            categoryMenTitle: 'For Men', categoryMenSubtitle: 'Dark Wood & Smoke',
+            categoryWomenImage: 'https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=800&q=80',
+            categoryWomenTitle: 'For Women', categoryWomenSubtitle: 'Spectral Florals & Amber',
+            categoryUnisexImage: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80',
+            categoryUnisexTitle: 'Unisex Haute', categoryUnisexSubtitle: 'Rare Pure Alchemy',
+            heroTagline: 'Ethereal Haute Parfumerie',
+            heroTitle: 'Where Fragrance Meets the Ethereal',
+            heroDescription: 'Rare phantom botanicals, midnight smoke, and obsidian flacons distilled in darkness. Step beyond the veil and wear the scent of eternity.',
+            aboutQuote: '"We believe true luxury does not shout — it haunts."',
+            aboutImage: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80',
+            aboutSubtitle: 'Distillation of the Unseen',
+            aboutHeading: 'Crafted in Darkness, Revealed in Heat',
+            aboutStory1: '', aboutStory2: '',
+            pillar1Title: '3D Bottle Architecture', pillar1Text: '',
+            pillar2Title: 'Midnight Botanicals', pillar2Text: '',
+            pillar3Title: 'Infinite Sillage', pillar3Text: '',
+            contactAddress: '239 Anandnagar, Sector-27, Gandhinagar, Gujarat, India',
+            contactPhone1: '+91 7874848643', contactPhone2: '+91 7046626097',
+            contactEmail: 'theghostperfumes@gmail.com',
+            contactHours: '24/7 Ethereal Support',
+            contactInstagram: '@theghostperfumes',
+            contactInstagramUrl: 'https://www.instagram.com/theghostperfumes'
+        };
+
+        // All field IDs (for iteration)
+        const FIELD_IDS = Object.keys(DEFAULT_SETTINGS);
+
+        // ── Tab Switching ──
+        function initTabs() {
+            const tabBtns = document.querySelectorAll('.settings-tab-btn');
+            const panels = document.querySelectorAll('.settings-panel');
+
+            tabBtns.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    // Remove active from all tabs and panels
+                    tabBtns.forEach(function(b) { b.classList.remove('active'); });
+                    panels.forEach(function(p) { p.classList.remove('active'); });
+
+                    // Activate clicked tab and its panel
+                    btn.classList.add('active');
+                    var panelId = btn.getAttribute('data-tab');
+                    var panel = document.getElementById(panelId);
+                    if (panel) {
+                        panel.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // ── Image Compression ──
+        function compressImage(file, maxW, maxH, quality) {
+            maxW = maxW || 1200;
+            maxH = maxH || 1200;
+            quality = quality || 0.85;
+            return new Promise(function(resolve) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var img = new Image();
+                    img.onload = function() {
+                        var w = img.width, h = img.height;
+                        if (w > maxW || h > maxH) {
+                            if (w > h) { h = Math.round(h * maxW / w); w = maxW; }
+                            else { w = Math.round(w * maxH / h); h = maxH; }
+                        }
+                        var canvas = document.createElement('canvas');
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = function() { resolve(e.target.result); };
+                    img.src = e.target.result;
+                };
+                reader.onerror = function() { resolve(''); };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ── Device image upload handlers ──
+        function initImageUploads() {
+            document.querySelectorAll('.device-image-input').forEach(function(fileInput) {
+                fileInput.addEventListener('change', async function(e) {
+                    var file = e.target.files[0];
+                    if (!file || !file.type.startsWith('image/')) return;
+
+                    var inputId = fileInput.getAttribute('data-input-target');
+                    var previewId = fileInput.getAttribute('data-preview-target');
+
+                    var dataUrl = await compressImage(file);
+                    if (dataUrl) {
+                        var urlInput = document.getElementById(inputId);
+                        var previewImg = document.getElementById(previewId);
+                        if (urlInput) urlInput.value = dataUrl;
+                        if (previewImg) previewImg.src = dataUrl;
+                    }
+                });
+            });
+
+            // URL paste sync to preview
+            document.querySelectorAll('.preview-sync-input').forEach(function(input) {
+                input.addEventListener('input', function() {
+                    var previewId = input.getAttribute('data-preview-target');
+                    var previewImg = document.getElementById(previewId);
+                    if (previewImg && input.value.trim()) {
+                        previewImg.src = input.value.trim();
+                    }
+                });
+            });
+        }
+
+        // ── Load settings from Firebase RTDB ──
+        function loadSettings() {
+            // 1. Load from localStorage first (instant)
+            var local = null;
+            try {
+                local = JSON.parse(localStorage.getItem('ghost_store_settings'));
+            } catch(e) {}
+            if (local) populateForm(local);
+
+            // 2. Load from Firebase RTDB (source of truth)
+            fetch(RTDB_URL + '/storeSettings.json')
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    if (data && typeof data === 'object') {
+                        populateForm(data);
+                        localStorage.setItem('ghost_store_settings', JSON.stringify(data));
+                    } else if (!local) {
+                        populateForm(DEFAULT_SETTINGS);
+                    }
+                })
+                .catch(function() {
+                    if (!local) populateForm(DEFAULT_SETTINGS);
+                });
+        }
+
+        function populateForm(data) {
+            FIELD_IDS.forEach(function(id) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                var val = data[id] !== undefined ? data[id] : (DEFAULT_SETTINGS[id] || '');
+                if (el.tagName === 'TEXTAREA') {
+                    el.value = val;
+                } else {
+                    el.value = val;
+                }
+                // Update preview images
+                var previewTarget = el.getAttribute('data-preview-target');
+                if (previewTarget && val) {
+                    var prev = document.getElementById(previewTarget);
+                    if (prev) prev.src = val;
+                }
+            });
+        }
+
+        function gatherFormData() {
+            var data = {};
+            FIELD_IDS.forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) data[id] = el.value.trim();
+            });
+            return data;
+        }
+
+        // ── Save settings to Firebase RTDB ──
+        async function saveSettings() {
+            var btn = document.getElementById('saveSettingsBtn');
+            var originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Saving...</span>';
+
+            var data = gatherFormData();
+
+            try {
+                // Save to RTDB
+                await fetch(RTDB_URL + '/storeSettings.json', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                // Save to localStorage
+                localStorage.setItem('ghost_store_settings', JSON.stringify(data));
+
+                // Also try server API
+                try {
+                    await fetch('/api/admin/settings', {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-admin-key': 'ghost@123'
+                        },
+                        body: JSON.stringify(data)
+                    });
+                } catch(e) {}
+
+                showSettingsToast('Settings saved & published to storefront!', 'success');
+                btn.classList.add('save-success');
+                setTimeout(function() { btn.classList.remove('save-success'); }, 500);
+            } catch(err) {
+                console.error('Save error:', err);
+                // Fallback: at least save locally
+                localStorage.setItem('ghost_store_settings', JSON.stringify(data));
+                showSettingsToast('Saved locally. Cloud sync will retry.', 'warning');
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+        }
+
+        // ── Reset to defaults ──
+        function resetDefaults() {
+            if (!confirm('Reset all settings to default values? This cannot be undone.')) return;
+            populateForm(DEFAULT_SETTINGS);
+            showSettingsToast('Settings reset to defaults. Click "Update Storefront Live" to publish.', 'info');
+        }
+
+        // ── Toast ──
+        function showSettingsToast(message, type) {
+            var container = document.getElementById('toastContainer');
+            if (!container) return;
+            var icons = {
+                success: 'fa-check-circle', error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle', info: 'fa-info-circle'
+            };
+            var toast = document.createElement('div');
+            toast.className = 'toast toast--' + type;
+            toast.innerHTML = '<i class="fas ' + (icons[type] || icons.info) + ' toast__icon"></i>' +
+                '<span class="toast__message">' + message + '</span>' +
+                '<button class="toast__close" onclick="this.parentElement.remove()"><i class="fas fa-times"></i></button>';
+            container.appendChild(toast);
+            setTimeout(function() {
+                if (toast.parentElement) {
+                    toast.classList.add('toast-exit');
+                    setTimeout(function() { toast.remove(); }, 300);
+                }
+            }, 4000);
+        }
+
+        // ── Init everything when DOM is ready ──
+        function initSettingsPage() {
+            initTabs();
+            initImageUploads();
+            loadSettings();
+
+            // Save button
+            var saveBtn = document.getElementById('saveSettingsBtn');
+            if (saveBtn) {
+                saveBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    saveSettings();
+                });
+            }
+
+            // Reset button
+            var resetBtn = document.getElementById('resetDefaultsBtn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    resetDefaults();
+                });
+            }
+
+            // Prevent form submit (we handle it via button click)
+            var form = document.getElementById('storeSettingsForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    saveSettings();
+                });
+            }
+        }
+
+        // Run when DOM is loaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSettingsPage);
+        } else {
+            initSettingsPage();
+        }
+    })();
+    </script>
 </body>
 </html>

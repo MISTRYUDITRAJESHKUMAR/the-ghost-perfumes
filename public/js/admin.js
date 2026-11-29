@@ -87,6 +87,9 @@
             case 'orders':
                 initOrdersPage();
                 break;
+            case 'settings':
+                // Settings page has its own inline script
+                break;
         }
     }
 
