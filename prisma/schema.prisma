@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  phone        String         @default("")
+  address      String         @default("")
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  cartItems    CartItem[]
+  wishlist     WishlistItem[]
+  orders       Order[]
+
+  @@index([email])
+}
+
+model PageContent {
+  id                String   @id @default(cuid())
+  pageKey           String   @unique
+  navLabel          String
+  title             String
+  eyebrow           String
+  headline          String
+  subheadline       String
+  slogan            String
+  bodyText          String
+  heroImageUrl      String   @default("")
+  secondaryImageUrl String   @default("")
+  ctaText           String   @default("Explore Collection")
+  ctaLink           String   @default("/collection")
+  announcementText  String   @default("")
+  featuredSlugsJson String   @default("[]")
+  extraJson         String   @default("{}")
+  updatedAt         DateTime @updatedAt
+
+  @@index([pageKey])
+}
+
+model Perfume {
+  id             String         @id @default(cuid())
+  slug           String         @unique
+  name           String
+  house          String         @default("The Ghost Perfumes")
+  subtitle       String
+  description    String
+  priceInr       Int
+  sizesJson      String         @default("[{\"ml\":50,\"priceInr\":2499},{\"ml\":100,\"priceInr\":3999}]")
+  concentration  String         @default("Extrait de Parfum")
+  gender         String         @default("Unisex")
+  family         String         @default("Oud & Amber")
+  projection     String         @default("Strong")
+  longevity      String         @default("10+ Hours")
+  imageUrl       String         @default("")
+  imagesJson     String         @default("[]")
+  modelUrl       String         @default("/models/SCENT-OF-DEATH-bottle-3D.glb")
+  bottleShape    String         @default("tall")
+  liquidHex      String         @default("#BFA15E")
+  capStyle       String         @default("gold")
+  topNotesJson   String         @default("[]")
+  heartNotesJson String         @default("[]")
+  baseNotesJson  String         @default("[]")
+  accordsJson    String         @default("[]")
+  inStock        Boolean        @default(true)
+  stockCount     Int            @default(25)
+  featured       Boolean        @default(false)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  cartItems      CartItem[]
+  wishlistItems  WishlistItem[]
+
+  @@index([slug])
+  @@index([family])
+  @@index([featured])
+}
+
+model CartItem {
+  id           String   @id @default(cuid())
+  userId       String
+  perfumeId    String
+  sizeMl       Int      @default(100)
+  quantity     Int      @default(1)
+  unitPriceInr Int
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  perfume      Perfume  @relation(fields: [perfumeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, perfumeId, sizeMl])
+  @@index([userId])
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  perfumeId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  perfume   Perfume  @relation(fields: [perfumeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, perfumeId])
+  @@index([userId])
+}
+
+model Order {
+  id                String   @id @default(cuid())
+  orderNumber       String   @unique
+  userId            String
+  customerEmail     String
+  customerName      String
+  customerPhone     String
+  shippingAddress   String
+  whatsappTarget    String   @default("7874848643")
+  subtotalInr       Int
+  totalInr          Int
+  noReturnAccepted  Boolean  @default(true)
+  paymentStatus     String   @default("Awaiting Payment")
+  trackingStage     String   @default("Order Placed (WhatsApp)")
+  estimatedDelivery String   @default("To be confirmed after WhatsApp payment")
+  trackingNote      String   @default("Order bill generated. Complete payment via WhatsApp concierge.")
+  itemsJson         String
+  timelineJson      String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([customerEmail])
+  @@index([orderNumber])
+}

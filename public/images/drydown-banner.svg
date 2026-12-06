@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" fill="none">
+  <rect width="1200" height="500" fill="#0F0F0F"/>
+  <path d="M80 390 C 260 110, 420 120, 600 260 C 780 390, 960 350, 1120 310" stroke="#BFA15E" stroke-width="3" fill="none"/>
+  <path d="M80 390 C 260 360, 440 160, 650 220 C 860 280, 980 260, 1120 250" stroke="#F2E8D6" stroke-opacity="0.6" stroke-width="2" fill="none"/>
+  <text x="600" y="130" text-anchor="middle" fill="#BFA15E" font-family="monospace" font-size="14" letter-spacing="6">00:00 — 06:00 HOURS ON SKIN</text>
+  <text x="600" y="170" text-anchor="middle" fill="#F2E8D6" font-family="Georgia, serif" font-size="28" letter-spacing="6">EVAPORATION CURVE</text>
+</svg>

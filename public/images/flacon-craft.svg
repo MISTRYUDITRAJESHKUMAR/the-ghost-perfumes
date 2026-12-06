@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#F2E8D6"/>
+  <rect x="36" y="36" width="1128" height="648" stroke="#0F0F0F" stroke-opacity="0.2" stroke-width="1"/>
+  <circle cx="600" cy="360" r="240" stroke="#BFA15E" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <circle cx="600" cy="360" r="185" fill="#0F0F0F"/>
+  <text x="600" y="340" text-anchor="middle" fill="#BFA15E" font-family="Georgia, serif" font-size="28" letter-spacing="8">90-DAY MACERATION</text>
+  <text x="600" y="384" text-anchor="middle" fill="#F2E8D6" font-family="sans-serif" font-size="14" letter-spacing="4">HAND-POURED BOTANICAL EXTRAIT</text>
+</svg>

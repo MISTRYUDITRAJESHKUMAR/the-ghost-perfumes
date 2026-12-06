@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drydown Perfume Section</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="drydown.css" />
+</head>
+<body>
+  <section class="dd" id="drydown" aria-label="Drydown Six-Hour Perfume Simulator">
+    <div class="dd-wrap">
+      <header class="dd-header">
+        <div>
+          <p class="dd-kicker">Interactive Olfactory Evolution • 0 to 6 Hours</p>
+          <h2 class="dd-title">Drydown: How It Smells Over Six Hours</h2>
+        </div>
+        <div class="dd-picker-wrap">
+          <label class="dd-label" for="dd-perfume-select">Select Perfume</label>
+          <select class="dd-select" id="dd-perfume-select"></select>
+        </div>
+      </header>
+
+      <div class="dd-grid">
+        <!-- Left: Bottle Stage -->
+        <div class="dd-stage" id="dd-stage">
+          <div class="dd-stage-table">
+            <svg class="dd-bottle-svg" id="dd-bottle-svg" viewBox="0 0 240 280" role="img" aria-label="Perfume bottle illustration">
+              <defs>
+                <linearGradient id="dd-glass-grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32" />
+                  <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.08" />
+                  <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.04" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.26" />
+                </linearGradient>
+                <radialGradient id="dd-mist-grad" cx="0" cy="0.5" r="1">
+                  <stop offset="0%" stop-color="#BFA15E" stop-opacity="0.7" id="dd-mist-stop-1" />
+                  <stop offset="100%" stop-color="#BFA15E" stop-opacity="0" id="dd-mist-stop-2" />
+                </radialGradient>
+              </defs>
+
+              <!-- Mist Cone & Droplets -->
+              <g id="dd-mist-layer">
+                <polygon class="dd-mist-cone" points="132,56 232,16 232,96" fill="url(#dd-mist-grad)" opacity="0" />
+                <circle class="dd-mist-particle" cx="144" cy="56" r="3" fill="#FFFFFF" style="--dx:64px;--dy:-22px" />
+                <circle class="dd-mist-particle" cx="148" cy="54" r="4" fill="#FFFFFF" style="--dx:78px;--dy:-6px" />
+                <circle class="dd-mist-particle" cx="146" cy="58" r="2.5" fill="#FFFFFF" style="--dx:58px;--dy:14px" />
+                <circle class="dd-mist-particle" cx="152" cy="55" r="3.5" fill="#FFFFFF" style="--dx:88px;--dy:4px" />
+                <circle class="dd-mist-particle" cx="142" cy="57" r="2" fill="#FFFFFF" style="--dx:48px;--dy:-12px" />
+              </g>
+
+              <!-- Bottle Group (updated per perfume shape/liquid/cap) -->
+              <g id="dd-bottle-shape-group"></g>
+
+              <!-- Interactive Sprayer Button inside SVG -->
+              <g class="dd-sprayer-hit" id="dd-sprayer-hit" role="button" tabindex="0" aria-label="Spray perfume atomizer">
+                <g class="dd-pump-group" id="dd-pump-group">
+                  <rect x="104" y="42" width="32" height="22" rx="3" fill="#D5D5D5" stroke="#0F0F0F" stroke-width="1" />
+                  <circle cx="132" cy="53" r="3" fill="#0F0F0F" />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="dd-controls">
+            <div class="dd-btn-row">
+              <button type="button" class="dd-btn dd-btn-primary" id="dd-spray-btn">Spray Perfume</button>
+              <button type="button" class="dd-btn" id="dd-pause-btn" disabled>Pause</button>
+            </div>
+
+            <div class="dd-speed-group">
+              <span class="dd-label">Clock Speed</span>
+              <div class="dd-speed-pills" role="group" aria-label="Simulation speed">
+                <button type="button" class="dd-speed-btn" data-speed="2" aria-pressed="false">Slow (2m/s)</button>
+                <button type="button" class="dd-speed-btn" data-speed="6" aria-pressed="true">Normal (6m/s)</button>
+                <button type="button" class="dd-speed-btn" data-speed="20" aria-pressed="false">Fast (20m/s)</button>
+              </div>
+            </div>
+
+            <div class="dd-slider-wrap">
+              <div class="dd-slider-head">
+                <label for="dd-time-slider">On-Skin Time Scrub</label>
+                <span id="dd-time-label">Not sprayed yet</span>
+              </div>
+              <input class="dd-slider" id="dd-time-slider" type="range" min="0" max="360" step="1" value="0" aria-label="Elapsed wear time in minutes" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Readout Panel -->
+        <div class="dd-readout">
+          <div class="dd-card">
+            <div class="dd-now-top">
+              <span class="dd-card-title" style="margin:0;">What You Are Smelling Now</span>
+              <span class="dd-clock-pill" id="dd-clock-pill">Not sprayed yet</span>
+            </div>
+            <h3 class="dd-stage-name" id="dd-stage-name">Press Spray to Begin</h3>
+            <p class="dd-desc" id="dd-stage-desc">Click the bottle sprayer or press Spray Perfume to apply onto skin and observe the 6-hour transformation.</p>
+            <div class="dd-tags" id="dd-stage-tags"></div>
+          </div>
+
+          <div class="dd-card">
+            <p class="dd-card-title">Stage Log</p>
+            <ul class="dd-log-list" id="dd-stage-log">
+              <li class="dd-log-item">Waiting for first spray...</li>
+            </ul>
+          </div>
+
+          <div class="dd-card">
+            <p class="dd-card-title">Notes in the Air</p>
+            <p class="dd-strongest" id="dd-strongest-note">Strongest note right now: —</p>
+            <div class="dd-notes-list" id="dd-notes-list"></div>
+          </div>
+
+          <div class="dd-two-col">
+            <div class="dd-card">
+              <p class="dd-card-title">6-Hour Evolution Curve</p>
+              <svg class="dd-curve-svg" id="dd-curve-svg" viewBox="0 0 300 130" aria-label="Top, heart, and base strength curve over 6 hours"></svg>
+              <div class="dd-curve-legend">
+                <span><span class="dd-dot" style="background:var(--dd-top)"></span>Top</span>
+                <span><span class="dd-dot" style="background:var(--dd-heart)"></span>Heart</span>
+                <span><span class="dd-dot" style="background:var(--dd-base)"></span>Base</span>
+              </div>
+            </div>
+
+            <div class="dd-card">
+              <p class="dd-card-title">Accord Profile & Projection</p>
+              <div id="dd-accords-list"></div>
+              <div class="dd-projection-box">
+                <span class="dd-label">Projection</span>
+                <span class="dd-proj-badge" id="dd-projection-val">Strong</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="dd-footer">
+        Note timings and smell descriptions are an illustrative approximation of typical wear, not a laboratory measurement; real skin chemistry, climate, and batch vary. Third-party fragrance names are used descriptively in plain text.
+      </footer>
+    </div>
+  </section>
+  <script src="drydown.js"></script>
+</body>
+</html>

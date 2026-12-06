@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" fill="none">
+  <rect width="1200" height="500" fill="#0F0F0F"/>
+  <line x1="0" y1="250" x2="1200" y2="250" stroke="#BFA15E" stroke-opacity="0.2"/>
+  <circle cx="300" cy="250" r="110" stroke="#BFA15E" stroke-opacity="0.45"/>
+  <circle cx="600" cy="250" r="145" stroke="#BFA15E" stroke-width="1.5"/>
+  <circle cx="900" cy="250" r="110" stroke="#BFA15E" stroke-opacity="0.45"/>
+  <text x="600" y="256" text-anchor="middle" fill="#F2E8D6" font-family="Georgia, serif" font-size="24" letter-spacing="10">THE VAULT</text>
+</svg>
